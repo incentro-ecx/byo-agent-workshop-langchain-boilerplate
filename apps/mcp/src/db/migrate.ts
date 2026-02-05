@@ -35,7 +35,7 @@ async function migrate() {
         id VARCHAR(50) PRIMARY KEY,
         title VARCHAR(255) NOT NULL,
         description TEXT,
-        category VARCHAR(50) NOT NULL CHECK (category IN ('pizza', 'calzone', 'dessert')),
+        category VARCHAR(50) NOT NULL CHECK (category IN ('soep', 'voorgerecht', 'hoofdgerecht')),
         price DECIMAL(10, 2) NOT NULL CHECK (price >= 0)
       )
     `;
