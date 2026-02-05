@@ -1,0 +1,37 @@
+{
+  "name": "mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.ts",
+  "bin": {
+    "mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "check-types": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "dev:debug": "LOG_LEVEL=debug tsx watch src/index.ts",
+    "start": "pnpm build && node dist/index.js",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed:products": "tsx src/db/seeds/products.ts",
+    "test:db": "tsx src/db/connection.test.ts --verbose",
+    "test:inspector": "npx -y @modelcontextprotocol/inspector http://localhost:3001/mcp"
+  },
+  "dependencies": {
+    "@email-order-intake/logger": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@neondatabase/serverless": "^0.10.4",
+    "dotenv": "catalog:",
+    "express": "~4.21.2",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@email-order-intake/config": "workspace:*",
+    "@types/express": "^4.17.21",
+    "@types/node": "catalog:",
+    "concurrently": "catalog:",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

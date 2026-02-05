@@ -1,0 +1,19 @@
+{
+  "name": "@email-order-intake/logger",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "dotenv": "catalog:",
+    "pino": "^9.6.0"
+  },
+  "devDependencies": {
+    "@email-order-intake/config": "workspace:*",
+    "@types/node": "catalog:",
+    "pino-pretty": "^13.0.0",
+    "typescript": "catalog:"
+  }
+}

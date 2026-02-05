@@ -1,0 +1,43 @@
+{
+  "name": "email-order-agent",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check-types": "pnpm -r check-types",
+    "mcp:build": "pnpm --filter mcp build",
+    "mcp:dev": "pnpm --filter mcp dev",
+    "mcp:dev:debug": "pnpm --filter mcp dev:debug",
+    "mcp:start": "pnpm --filter mcp start",
+    "mcp:test:db": "pnpm --filter mcp test:db",
+    "mcp:test:inspector": "pnpm --filter mcp test:inspector",
+    "agent:build": "pnpm --filter order-intent-agent build",
+    "agent:dev": "pnpm --filter order-intent-agent dev",
+    "agent:dev:debug": "pnpm --filter order-intent-agent dev:debug",
+    "agent:start": "pnpm --filter order-intent-agent start",
+    "agent:start:debug": "pnpm --filter order-intent-agent start:debug",
+    "agent:test:email": "pnpm --filter order-intent-agent test:email",
+    "agent:test:nodes": "pnpm --filter order-intent-agent test:nodes",
+    "dashboard:build": "pnpm --filter dashboard build",
+    "dashboard:dev": "pnpm --filter dashboard dev",
+    "dashboard:start": "pnpm --filter dashboard start",
+    "build": "pnpm -r build",
+    "dev": "concurrently -k \"pnpm mcp:dev\" \"pnpm agent:dev\"",
+    "dev:debug": "concurrently -k \"pnpm mcp:dev:debug\" \"pnpm agent:dev:debug\"",
+    "start": "concurrently -k \"pnpm mcp:start\" \"pnpm agent:start\"",
+    "start:debug": "concurrently -k \"pnpm mcp:start:debug\" \"pnpm agent:start:debug\""
+  },
+  "packageManager": "pnpm@9.13.2",
+  "dependencies": {
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "concurrently": "catalog:",
+    "typescript": "catalog:"
+  }
+}

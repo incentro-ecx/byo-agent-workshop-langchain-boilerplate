@@ -1,0 +1,38 @@
+{
+  "name": "order-intent-agent",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "check-types": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "dev:debug": "LOG_LEVEL=debug tsx watch src/index.ts",
+    "start": "pnpm build && node dist/index.js",
+    "start:debug": "LOG_LEVEL=debug pnpm build && node dist/index.js",
+    "test:email": "tsx src/services/email-connection.test.ts",
+    "test:nodes": "tsx src/agent/agent.test.ts"
+  },
+  "dependencies": {
+    "@email-order-intake/logger": "workspace:*",
+    "@langchain/core": "^1.1.19",
+    "@langchain/mcp-adapters": "^1.1.0",
+    "@langchain/openai": "^1.0.0",
+    "dotenv": "catalog:",
+    "imapflow": "^1.2.8",
+    "langsmith": "^0.4.12",
+    "mailparser": "^3.9.3",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@email-order-intake/config": "workspace:*",
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "catalog:",
+    "concurrently": "catalog:",
+    "tsup": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "hono": "^4.11.7"
+  }
+}
