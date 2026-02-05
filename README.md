@@ -1,4 +1,4 @@
-# Email Order Agent
+# Email Order Agent - SANDBOX
 
 An AI-powered agent that processes food orders from emails automatically. The agent monitors an email inbox, uses LLM-based intent detection and data extraction, and submits orders via MCP (Model Context Protocol) tools.
 
@@ -38,15 +38,6 @@ email-order-intake/
 │   ├── config/             # Shared TypeScript config
 │   └── logger/             # Shared logging utilities
 ```
-
-## Agent Pipeline Flow
-
-The agent processes emails through a sequential pipeline:
-
-1. **Intent Detection** - Determines if the email is a food order
-2. **Data Extraction** - Extracts customer name and order items
-3. **Product Lookup** - Enriches items with product details via MCP
-4. **Order Submission** - Submits the finalized order to the database
 
 ## Prerequisites
 
