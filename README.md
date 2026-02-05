@@ -159,10 +159,6 @@ pnpm dashboard:dev
 | -------------------- | --------------------------- |
 | `pnpm dashboard:dev` | Start dashboard in dev mode |
 
-## Workshop
-
-If you're here for the workshop, see [WORKSHOP.md](./WORKSHOP.md) for step-by-step instructions to build the agent from scratch.
-
 ## Tech Stack
 
 - **Runtime**: Node.js with TypeScript
